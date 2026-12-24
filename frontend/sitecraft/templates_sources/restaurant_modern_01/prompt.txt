@@ -1,0 +1,40 @@
+Create a modern and premium responsive website for a restaurant.
+
+Style:
+- Elegant and warm.
+- Large hero section with food photography.
+- Earth tones and dark accents.
+- Smooth animations.
+- Mobile-first design.
+
+Pages and sections:
+
+Home
+- Hero with call-to-action button.
+- Featured dishes.
+- Chef introduction.
+- Testimonials.
+- Reservation CTA.
+
+Menu
+- Categories.
+- Cards for dishes with image, description and price.
+
+About
+- Story of the restaurant.
+- Team section.
+
+Gallery
+- Grid of images.
+
+Contact
+- Address.
+- Opening hours.
+- Google Maps section.
+- Reservation form.
+
+Footer
+- Social media.
+- Contact information.
+
+Use modern cards, rounded corners and subtle shadows.

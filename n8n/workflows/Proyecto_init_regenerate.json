@@ -1,0 +1,283 @@
+{
+  "name": "Proyecto_init_regenerate",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "regenerate",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "e4e0aabf-910e-429a-b5a0-0b69006e9833",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c08430d8-43c1-4576-8781-8f664103b206",
+              "name": "session_id",
+              "value": "={{ $now.toMillis() + \"_\" + Math.random().toString(36).substring(2, 8) }}",
+              "type": "string"
+            },
+            {
+              "id": "93bc194b-d1f9-4aad-b3ec-0e085d539998",
+              "name": "template_id",
+              "value": "={{ $json.body.template.template_id }}",
+              "type": "string"
+            },
+            {
+              "id": "4a2e2a2a-54fa-4ab8-af35-522fe2874506",
+              "name": "generation_mode",
+              "value": "={{ $json.body.generation_mode || $json.body.meta.project_type || \"template\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d9dc79ad-3c89-4fba-8923-ca6c26dab6c7",
+              "name": "business_name",
+              "value": "={{ $json.body.business.name }}",
+              "type": "string"
+            },
+            {
+              "id": "dcb9eba3-fa38-4e6a-b8c7-7be0b288fb3e",
+              "name": "industry",
+              "value": "={{ $json.body.business.industry }}",
+              "type": "string"
+            },
+            {
+              "id": "5ba9bef9-a066-457e-9d33-24f704767adc",
+              "name": "location",
+              "value": "={{ $json.body.business.location }}",
+              "type": "string"
+            },
+            {
+              "id": "585eee9a-1c90-42b0-b467-a5d4183e6db1",
+              "name": "target_audience",
+              "value": "={{ $json.body.business.target_audience }}",
+              "type": "string"
+            },
+            {
+              "id": "5ebd4410-f1a5-479e-9898-18bdad6d6852",
+              "name": "description",
+              "value": "={{ $json.body.business.description }}",
+              "type": "string"
+            },
+            {
+              "id": "770dfe16-05b8-4592-812a-f058466fe55e",
+              "name": "primary_color",
+              "value": "={{ $json.body.visual.primary_color }}",
+              "type": "string"
+            },
+            {
+              "id": "8084a9a8-fceb-4836-9e07-b95f29f04401",
+              "name": "typography",
+              "value": "={{ $json.body.visual.typography }}",
+              "type": "string"
+            },
+            {
+              "id": "f53759a5-f896-4852-b20a-47555b82f209",
+              "name": "brand_tone",
+              "value": "={{ $json.body.visual.brand_tone }}",
+              "type": "string"
+            },
+            {
+              "id": "d988c879-162a-4769-b767-9190491f59fe",
+              "name": "pages",
+              "value": "={{ $json.body.content.pages }}",
+              "type": "string"
+            },
+            {
+              "id": "edde084d-1285-4ace-848f-3753c8dfe7e2",
+              "name": "cta_text",
+              "value": "={{ $json.body.content.cta_text }}",
+              "type": "string"
+            },
+            {
+              "id": "af5d36e2-dd0d-4e7d-9010-d7adcef80e46",
+              "name": "language",
+              "value": "={{ $json.body.ai_instructions.language }}",
+              "type": "string"
+            },
+            {
+              "id": "b2c75c18-8e58-4b59-aa2f-ee30c485200e",
+              "name": "seo_keywords",
+              "value": "={{ $json.body.ai_instructions.seo_keywords }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        0
+      ],
+      "id": "73ceb726-dd20-4c46-86a9-c143f651184c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.content;\nconst editData = $('Edit Fields').item.json;\n\nlet parsed = {};\n\ntry {\n  parsed = JSON.parse(raw);\n} catch (error) {\n  const match = raw.match(/\\{[\\s\\S]*\\}/);\n\n  if (match) {\n    try {\n      parsed = JSON.parse(match[0]);\n    } catch {\n      parsed = {};\n    }\n  }\n}\n\nconst generationMode =\n  String(\n    editData.generation_mode || 'template'\n  )\n    .trim()\n    .toLowerCase();\n\nconst templateId =\n  generationMode === 'scratch'\n    ? 'scratch'\n    : parsed.template_id ||\n      editData.template_id ||\n      'custom_scratch_01';\n\nlet sections = editData.pages || [];\n\nif (typeof sections === 'string') {\n  try {\n    const parsedSections = JSON.parse(sections);\n\n    sections = Array.isArray(parsedSections)\n      ? parsedSections\n      : [sections];\n  } catch {\n    sections = sections\n      .split(',')\n      .map((section) => section.trim())\n      .filter(Boolean);\n  }\n}\n\nreturn [\n  {\n    json: {\n      session_id: editData.session_id,\n\n      project_id:\n        editData.project_id ||\n        editData.session_id,\n\n      generation_mode: generationMode,\n\n      template_id: templateId,\n\n      prompt:\n        parsed.stitch_prompt ||\n        raw,\n\n      preview_title:\n        parsed.preview_title ||\n        'Generated Website Preview',\n\n      recommended_sections:\n        parsed.recommended_sections ||\n        sections,\n\n      visual_direction:\n        parsed.visual_direction ||\n        '',\n\n      copy_direction:\n        parsed.copy_direction ||\n        '',\n\n      form_data: {\n        business_name:\n          editData.business_name,\n\n        sector:\n          editData.industry,\n\n        location:\n          editData.location,\n\n        target_audience:\n          editData.targetAudience ||\n          editData.target_audience,\n\n        description:\n          editData.description,\n\n        colors:\n          editData.primary_color,\n\n        typography:\n          editData.typography,\n\n        tone:\n          editData.brand_tone,\n\n        sections,\n\n        cta:\n          editData.cta_text,\n\n        language:\n          editData.language,\n\n        seo_keywords:\n          editData.seo_keywords,\n\n        generation_mode:\n          generationMode,\n\n        template_id:\n          templateId\n      },\n\n      action:\n        editData.action ||\n        'regenerate'\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        0
+      ],
+      "id": "3da382e5-5c52-4b23-9455-1668e7eb21b5",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3001/generate-preview",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "template_id",
+              "value": "={{ $json.template_id }}"
+            },
+            {
+              "name": "prompt",
+              "value": "={{ $json.prompt }}"
+            },
+            {
+              "name": "form_data",
+              "value": "={{ $json.form_data }}"
+            },
+            {
+              "name": "generation_mode",
+              "value": "={{ $json.generation_mode}}"
+            },
+            {
+              "name": "action",
+              "value": "regenerate"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        992,
+        0
+      ],
+      "id": "fae234eb-1c44-4ea3-96a3-2a459772a982",
+      "name": "Micro Services node.js"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1408,
+        0
+      ],
+      "id": "782a3aad-b850-4464-b19d-fae9c19c61e8",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "qwen2.5:7b",
+          "mode": "list",
+          "cachedResultName": "qwen2.5:7b"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Generate a new variation of the previous website preview.\nKeep the same business data, but change layout, visual direction, copy approach, and section emphasis.\n\nYou are an expert web designer and prompt engineer for Google Stitch.\n\nCreate a detailed prompt for generating a website preview using the following business data.\n\nBusiness name: {{$json.business}}\nIndustry: {{$json.industry}}\nLocation: {{$json.location}}\nTarget audience: {{$json.target_audience}}\nDescription: {{$json.description}}\nPrimary color: {{$json.primary_color}}\nTypography: {{$json.typography}}\nBrand tone: {{$json.brand_tone}}\nPages: {{$json.pages}}\nCTA: {{$json.cta_text}}\nLanguage: {{$json.language}}\nSEO keywords: {{$json.seo_keywords}}\n\nImportant:\nThe generated website must match the business data.\nDo not create a generic SaaS website.\nReturn only valid JSON.\n\nExpected JSON:\n{\n  \"template_id\": \"restaurant_modern_01\",\n  \"stitch_prompt\": \"Detailed prompt here\",\n  \"preview_title\": \"Website preview title\",\n  \"recommended_sections\": {{$json.pages}},\n  \"visual_direction\": \"Short visual direction\",\n  \"copy_direction\": \"Short copywriting direction\"\n}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.ollama",
+      "typeVersion": 1,
+      "position": [
+        368,
+        0
+      ],
+      "id": "d14a8f35-7f61-449d-be6b-13ef847a6445",
+      "name": "Message a model"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Micro Services node.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Micro Services node.js": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "active": false
+}

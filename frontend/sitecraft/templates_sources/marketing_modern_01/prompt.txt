@@ -1,0 +1,30 @@
+Create a modern SaaS-like website for a marketing agency.
+
+Style:
+- Purple and blue gradients.
+- Bento sections.
+- Glassmorphism.
+- Premium startup feel.
+
+Pages:
+
+Home
+- Hero.
+- Services.
+- Portfolio.
+- Testimonials.
+- CTA.
+
+Services
+- SEO.
+- Ads.
+- Social Media.
+- Branding.
+
+Portfolio
+
+About
+
+Contact
+
+Use smooth animations and modern layouts.

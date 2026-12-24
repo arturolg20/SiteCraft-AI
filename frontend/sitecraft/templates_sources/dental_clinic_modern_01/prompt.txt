@@ -1,0 +1,35 @@
+Create a clean and friendly website for a dental clinic.
+
+Style:
+- White and blue colors.
+- Medical and trustworthy.
+- Premium appearance.
+
+Pages:
+
+Home
+- Hero.
+- Treatments.
+- Why choose us.
+- Reviews.
+- Appointment CTA.
+
+Services
+- Orthodontics.
+- Implants.
+- Teeth whitening.
+- Cleaning.
+
+About
+- Doctors.
+- Clinic facilities.
+
+Gallery
+- Before and after images.
+
+Contact
+- Appointment form.
+- Location.
+- Opening hours.
+
+Modern responsive design with rounded cards.

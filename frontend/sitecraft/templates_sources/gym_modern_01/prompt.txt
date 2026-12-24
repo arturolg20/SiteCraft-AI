@@ -1,0 +1,29 @@
+Create a modern fitness website.
+
+Style:
+- Dark background.
+- Neon accents.
+- Energetic and premium.
+
+Pages:
+
+Home
+- Hero.
+- Membership plans.
+- Trainers.
+- Success stories.
+- CTA.
+
+Programs
+- Strength training.
+- Weight loss.
+- Personal training.
+
+Classes
+- Timetable section.
+
+About
+
+Contact
+
+Include large typography and modern cards.

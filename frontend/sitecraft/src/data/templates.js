@@ -1,0 +1,96 @@
+export const TEMPLATES = [
+  {
+    template_id: 'scratch',
+    name: 'Start from scratch',
+    category: null,
+    description: 'A blank canvas with pre-configured AI global styles. Perfect for unique custom visions.',
+    thumbnail: null,
+    isScratch: true,
+    tier: 'free',
+  },
+  {
+  template_id: 'restaurant_modern_01',
+  name: 'Modern Premium Dining',
+  category: 'Restaurant',
+  description: 'Premium Mediterranean restaurant landing page.',
+  thumbnail: '/templates_sources/restaurant_modern_01/reference/screenshot.png',
+  previewHtml: '/templates_sources/restaurant_modern_01/public/stitch.html',
+  tier: 'free',
+  source: 'stitch',
+
+  pages: ['Home'],
+},
+  {
+    template_id: 'tpl_modern_living_realestate',
+    name: 'Modern Living',
+    category: 'Real Estate',
+    description: 'Property listing grid, virtual tour embeds, and agent contact modules.',
+    thumbnail: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAkkXov04mHAVPNomFmgK8VWrHr-Cjs5GVtMWJ8L0vCN7E2_6h8Qh22Uctf0ZYWxO9BJmDJZNeluoNQA7hJOZ9Ts0gAQcE8-XyQtg4xtBTmSRTarVZTyyZlDE0wtLvYF0moD-zhsv-Qsg0aLHc__GdU-cvGepH_j7DdvOTNYqr2CjBLpNgVmk7yRDac7F3bgPqicJx8Zl48JYDoFxbJOGnKpmGamTzc_ztvlSs9yZUGP3rjQk3LRmtTuGeE0Pf1xDKm8ykjtnimpVw',
+    tier: 'pro',
+  },
+  {
+    template_id: 'tpl_justice_legal',
+    name: 'Justice & Co',
+    category: 'Legal',
+    description: 'Trust-focused layout with practice area sections and consultation booking.',
+    thumbnail: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBEjgnO0hOc9kaaF1hKhPhrARDodtdaeZ2qvH0u8E2dq0ypL89pebcVprgpMNlQpiZ6zk2an07WpZJGJfLutRzv92WyFxLkMzt3uWn9d353K4d4_kTej8Cg2iqzQpJvBWyX-6GbggdNrLAV55-tURVqbVyIAoMFXSk6SqDKAo5faXdAxQrMGZdO3AXoMv3Nup64MOZAqaKTqp0s3MC4E3y9xpRLwWVAMsmbkbw32gQA-rBS9vbY3iaF3Xm8bU-YP1FlPVwjzQvodAk',
+    tier: 'free',
+  },
+  {
+    template_id: 'tpl_aperture_photography',
+    name: 'Aperture',
+    category: 'Creative',
+    description: 'Full-screen masonry galleries with lightbox support and client proofing portals.',
+    thumbnail: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBAAi3e9I5t5e8VdNjDZXJ5ptvDwTh7_5MKfcbm782C7olwhRDoSSjBkf60QjVMmU3We_U6jIlbGXTb0_O_LB1rFH_k8UGF8CMXWeAezGgKuUmIONFXW7peFInLwps-tJlBdLlz9U6CGEn_a0ts2fUxsIOaAL_FLvevSpGMrARr2eoLn7sx_gBlOzqHvk7GzzR73NL1lvfLQDXmJc-Pm2n2-25EFISiwhNwVBdiSjJW-Pzg2AEpKrobqLc39y8itvP8D4zJNQkbpjM',
+    tier: 'free',
+  },
+  {
+    template_id: 'tpl_influence_personal',
+    name: 'Influence',
+    category: 'Personal',
+    description: 'Bio-link functionality, newsletter signup, and social media feed integrations.',
+    thumbnail: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBhybSvo6mqf48qe7KjLe9-ypXRS6-0f6wKCCNuNA4-fDbnArSylYf2EWB3kZYDYZmRmwJj7xqDj0Otiq_rBFw5lVBdZsE9u1zY9acvmbDc4ugSps0UKNQwCcBfMlbD91XZ558Nv_G3J4GQ9v7fsfm3gS2a9zMd8C894HN_ylongoiWXw0YoZ0WJVfpTE6j-X4ISFVqMfauiQz08QC0z1SroqVaXvva7Ibob48Szfw-2YotNexSDhl6vKSCgSlvh3wNT6k0FuZW2eE',
+    tier: 'pro',
+  },
+  {
+    template_id: 'tpl_checkout_ecommerce',
+    name: 'Checkout Pro',
+    category: 'Retail',
+    description: 'High-conversion product pages, cart logic, and automated shipping calculators.',
+    thumbnail: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA1HVrIu_LJ9bv0GGllElyYeTAWJ5e1g-FwHbLDzyKSjtel-QAYM-HTiyZiP5oJRA0mj5103emFFeV7SMtCbEvr2ijaqQVgBCEcL5ov4SUnOlgUxYjN_cP58Z3NR79EBDmeYrmkSwpZMEnvyHptc-FOtzIv0aDbn_jiVeGHIDAwtycNTOki5ALSDyLDrjlQpEGmsWdvRBKsaZJxkQEj1eq_J5OTNhyizGVQSrknrKCPQYRBBU3K4_0jiSf6CmQThEt1hgXSngURQvQ',
+    tier: 'free',
+  },
+  {
+    template_id: 'tpl_nebula_saas',
+    name: 'Nebula SaaS',
+    category: 'Technology',
+    description: 'Clean dark-themed SaaS landing page with glassmorphism effects and purple palette.',
+    thumbnail: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBGHnG7mt_84NUK-8Iy6o4kzKXZu8iwyjurz6jBVvundeWiVQ_5jBt7bxmqVhHxJQxM-OgSzb3aT4fQlfdsmW1d5uh4osBzywsgaarmDcN8YWigWgHImgOd9YK_FQ0oQGNOl3kcec-BzGcZG-zB_hpaQZs93BCSWN4AndYxSpqjaSxGdyIrP1wg9Wg2WuUuU6yNQqmtohJteEzRCxafKo84PGOqcQjkNCzRGEhrjlYyFeWXTiyAEaIPBkvhQBPpkPdbjdQJJKCeMJo',
+    tier: 'pro',
+  },
+  {
+    template_id: 'tpl_prism_agency',
+    name: 'Prism Agency',
+    category: 'Agency',
+    description: 'Vibrant creative agency template with bold typography and energetic layout.',
+    thumbnail: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCWmya64manH1YwgG4Fyj6FDvbjEiv2npE7bAxJDI_ItT-FUBIlwtKd0xAYKqMGXWkMWMmM7c8lcdsUl1S2yIXdXPcTaquJOAp9SWvuox9fcpsT2mVXW7gmkBcNLWju9evi5X_dAMHoFBN_jy4SNeLQPafmQjybRbfPRUeJPSUzgGS0EN6fm_JhL4QIYdmHArPjLgAsSMmIhr6dSPLkXf5yggl6mOSg5N2qsSuuejV5MaeI8A1CR8_wdoFvGTIW0KX9DWFG_Sv_kOE',
+    tier: 'free',
+  },
+  {
+    template_id: 'tpl_insight_analytics',
+    name: 'Insight Analytics',
+    category: 'Technology',
+    description: 'Enterprise analytics dashboard with data visualizations and enterprise-ready design.',
+    thumbnail: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB9bJNTqENwnmdeLI6Gkt1a3K1GKBS814POYPb-rPLnPI0FzUsX7LNtSGBdmV-XVvxX4wGGFqkIRrfUfGTDCh3UjYnXBV2F5PoYj93uTehqlQ5CdJFq_Y4Objj-UhCgbsSteo3xK1ioWet1pfuQfV6NcXGXbqmwir-7x-Mg55P5YJRucHtyx-N9LUHwfGjfmN5YbS_rgENQUcGUzDP82stc9he6HCl1lpacNNq2KPPBtQ_e-3af37vrrFLTM7glUxLynfkUk8_-4hg',
+    tier: 'pro',
+  },
+]
+
+export const CATEGORIES = ['All', 'Restaurant', 'Real Estate', 'Legal', 'Creative', 'Personal', 'Retail', 'Technology', 'Agency']
+
+export const PROJECT_STATUS = {
+  DRAFT: 'draft',
+  GENERATING: 'generating',
+  GENERATED: 'generated',
+  PUBLISHED: 'published',
+}

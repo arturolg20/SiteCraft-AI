@@ -1,0 +1,26 @@
+Create a premium website for a real estate agency.
+
+Style:
+- Luxury.
+- Black and gold.
+- Elegant typography.
+
+Pages:
+
+Home
+- Hero.
+- Featured properties.
+- Search section.
+- Testimonials.
+
+Properties
+- Property cards.
+- Filters.
+
+Agents
+
+About
+
+Contact
+
+Use large images and modern cards.

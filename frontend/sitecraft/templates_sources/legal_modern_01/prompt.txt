@@ -1,0 +1,36 @@
+Create a professional website for a law firm.
+
+Style:
+- Corporate.
+- Dark blue and white.
+- Minimalistic.
+- Trustworthy appearance.
+
+Pages:
+
+Home
+- Hero section.
+- Main legal services.
+- Statistics section.
+- Client testimonials.
+- CTA.
+
+Services
+- Family law.
+- Criminal law.
+- Business law.
+- Civil law.
+
+About
+- Team members.
+- Experience section.
+
+Blog
+- Latest legal articles.
+
+Contact
+- Form.
+- Map.
+- Phone and email.
+
+Responsive design with modern cards and subtle animations.

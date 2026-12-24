@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Heritage Kitchen | Mediterranean Tradition in Valencia</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#735c00",
+                    "on-secondary-fixed": "#1b1d0e",
+                    "error-container": "#ffdad6",
+                    "on-background": "#1b1c1c",
+                    "on-primary-fixed-variant": "#76320f",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#87736b",
+                    "on-surface-variant": "#54433c",
+                    "on-primary-fixed": "#360f00",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-secondary-fixed-variant": "#474836",
+                    "surface-container-highest": "#e4e2e1",
+                    "inverse-surface": "#303030",
+                    "outline-variant": "#dac1b8",
+                    "secondary-fixed-dim": "#c8c8b0",
+                    "tertiary-fixed": "#ffe088",
+                    "surface-bright": "#fbf9f8",
+                    "primary-fixed-dim": "#ffb596",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "primary-fixed": "#ffdbcd",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#636451",
+                    "primary": "#823b18",
+                    "secondary": "#5e604d",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#944925",
+                    "on-tertiary-container": "#4e3d00",
+                    "surface": "#fbf9f8",
+                    "surface-variant": "#e4e2e1",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f3f0f0",
+                    "surface-container": "#f0eded",
+                    "surface-dim": "#dcd9d9",
+                    "surface-container-low": "#f6f3f2",
+                    "background": "#fbf9f8",
+                    "primary-container": "#a0522d",
+                    "surface-container-high": "#eae8e7",
+                    "on-primary-container": "#ffe1d6",
+                    "secondary-container": "#e1e1c9",
+                    "on-surface": "#1b1c1c",
+                    "on-tertiary-fixed": "#241a00",
+                    "inverse-primary": "#ffb596",
+                    "secondary-fixed": "#e4e4cc",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#cca730",
+                    "on-primary": "#ffffff",
+                    "accent-gold": "#D4AF37",
+                    "charcoal": "#333333"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Playfair Display"],
+                    "headline-sm": ["Playfair Display"],
+                    "label-md": ["Montserrat"],
+                    "headline-md": ["Playfair Display"],
+                    "body-md": ["Montserrat"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(27, 28, 28, 0.4), rgba(27, 28, 28, 0.4));
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/15 flex justify-between items-center px-6 md:px-margin-desktop py-4 max-w-container-max mx-auto left-1/2 -translate-x-1/2">
+<div class="font-display-lg-mobile text-headline-sm text-primary dark:text-primary-fixed-dim">Heritage Kitchen</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold border-b-2 border-primary pb-1" href="#">Home</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Services</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Pricing</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">About Us</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Contact</a>
+</div>
+<button class="bg-accent-gold text-charcoal px-6 py-2.5 font-label-md text-label-md uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all duration-200">
+            Reserve a Table
+        </button>
+</nav>
+<main class="pt-16">
+<!-- 1. Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-[10000ms] hover:scale-105" data-alt="A high-end, professionally lit interior of a Mediterranean restaurant in Valencia during the golden hour. Warm sunlight streams through arched windows onto rustic wooden tables set with elegant porcelain, crystal glasses, and fresh sprigs of rosemary. The atmosphere is sophisticated and inviting, featuring a palette of terracotta, cream, and soft gold accents. In the background, a glimpse of an open kitchen suggests artisan culinary preparation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAcQc8f5CNIdztv5t2KlYWv2nXB0URPxgykETV35l36nh0FWFpysSyivetJl1pdlXN2W_l2z3P1JvJURejsuADZoOYkXBpar1yWeTXylp28un1hUySfRjv4W5xUB3a830r43x5paZDmkN1BaurfSVL-CislzU434vfLmXoGb1aFwPzPQU5DmTejto5w1nT3WsvommG6Rz9-Zz--4AEwZBCy2ZZfOfHD0iun3-AiBny8qML1icA6Fx2WcbPz712aZmdJMD68Jn31Jhw')">
+</div>
+<div class="absolute inset-0 hero-gradient"></div>
+<div class="relative z-10 text-center px-4 max-w-4xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6 drop-shadow-xl">
+                    Mediterranean Tradition Meets Modern Elegance
+                </h1>
+<p class="font-body-lg text-body-lg text-white/90 mb-10 max-w-2xl mx-auto">
+                    Experience the finest seasonal local ingredients in the heart of Valencia, where every dish tells a story of heritage and craft.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-accent-gold text-charcoal px-10 py-4 font-label-md text-label-md uppercase tracking-widest hover:brightness-110 transition-all">
+                        Reserve a Table
+                    </button>
+<button class="border border-white text-white px-10 py-4 font-label-md text-label-md uppercase tracking-widest hover:bg-white/10 transition-all">
+                        Explore Menu
+                    </button>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-white text-4xl">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- 2. Benefits Section -->
+<section class="py-24 px-6 md:px-margin-desktop bg-surface max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-16 text-center">
+<div class="reveal-on-scroll">
+<div class="mb-6 flex justify-center">
+<span class="material-symbols-outlined text-primary text-5xl font-extralight">eco</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">Seasonal Local Ingredients</h3>
+<p class="text-on-surface-variant">Sourced daily from Valencia's legendary Central Market and local coastal purveyors.</p>
+</div>
+<div class="reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="mb-6 flex justify-center">
+<span class="material-symbols-outlined text-primary text-5xl font-extralight">menu_book</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">Traditional Recipes</h3>
+<p class="text-on-surface-variant">Generational techniques refined over decades to preserve the soul of Mediterranean cuisine.</p>
+</div>
+<div class="reveal-on-scroll" style="transition-delay: 400ms;">
+<div class="mb-6 flex justify-center">
+<span class="material-symbols-outlined text-primary text-5xl font-extralight">restaurant</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">Modern Presentation</h3>
+<p class="text-on-surface-variant">A contemporary aesthetic that honors the visual beauty of our regional harvest.</p>
+</div>
+</div>
+</section>
+<!-- 3. Services Preview (Bento/Card Layout) -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+<div class="mb-16 text-center">
+<h2 class="font-display-lg text-headline-md text-primary mb-4">Exceptional Occasions</h2>
+<div class="w-24 h-1 bg-tertiary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Private Dining -->
+<div class="md:col-span-8 group relative overflow-hidden h-[450px] border border-outline-variant/15">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="An intimate private dining room with warm, low lighting and candlelight. A long wooden table is impeccably set for a small group. The walls feature exposed brick and contemporary Mediterranean art. The mood is exclusive, warm, and luxurious, captured in a soft-focus editorial style with rich terracotta and gold tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYeE2m8SjZtk0zcp12PsxGcAwvin38WwdyAOJTnfs_ewBPkBVsdfm42qTG732LorjrCE-5rYtQ3hCEz-O6q8W69Fhk0RhdJarDPkOJOKg8q2ptu7qzZNOrDI9uEvGsl_XFGSWobkher9bm2czjhRkCXQEstm0bcFhCCvsgSnca4MN84elD5DVqwBy3VjfZrk5HhTzjG49sjgaRLFg4LVf54ZY4NsAOvtjyFw61j0qEsGJEZooeOgCFmvhnVHQlZrWwKNNVTW7IVRY')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-10 text-white">
+<h4 class="font-headline-sm text-headline-sm mb-2">Private Dining</h4>
+<p class="text-white/80 max-w-md mb-4">Exclusive intimate spaces for celebrations that deserve the highest level of discretion and service.</p>
+<a class="font-label-md text-label-md uppercase tracking-wider flex items-center gap-2 hover:gap-4 transition-all" href="#">Explore Spaces <span class="material-symbols-outlined">arrow_right_alt</span></a>
+</div>
+</div>
+<!-- Catering -->
+<div class="md:col-span-4 group relative overflow-hidden h-[450px] border border-outline-variant/15">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A sophisticated outdoor catering setup on a sunny terrace overlooking Valencia. Artisanal appetizers are artfully arranged on rustic platters amidst fresh citrus fruits and greenery. The light is bright and airy, emphasizing the freshness of the ingredients. The style is modern Mediterranean luxury with a clean, light-mode aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApVgTSpA-uUaehO5KjARqXLEdzHyMDhS5w01n4Q-s0H5AkV93i_exV8vPdq7PEpsnyfSGkSOGY2QqpWSK2d0_P7_8RYNMV-iKGtO9umlJ5MnKovsLb3pMhlydc-tHjRKrp88MQzG_CGwv03clBvz6vO-a-zkf-1YCc2qCTJXix4AqHq6GtNpNpLC6nZ9sakgKzJveOW2pFQSYjnfTQrkLYpU_NmywEjnYnLcHUpxgX-vdJqzKk2OB7pe5Q75dOW1es440KN-Ozhs8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-10 text-white">
+<h4 class="font-headline-sm text-headline-sm mb-2">Catering</h4>
+<p class="text-white/80 mb-4">Heritage Kitchen brought to your chosen venue.</p>
+<a class="font-label-md text-label-md uppercase tracking-wider flex items-center gap-2 hover:gap-4 transition-all" href="#">Learn More <span class="material-symbols-outlined">arrow_right_alt</span></a>
+</div>
+</div>
+<!-- Wine Tasting -->
+<div class="md:col-span-12 group relative overflow-hidden h-[350px] border border-outline-variant/15">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A close-up of a wine tasting event featuring a row of elegant crystal glasses filled with different shades of Spanish wine. In the background, a sommelier is seen pouring wine in a rustic but modern cellar environment. The lighting is warm and dramatic, highlighting the clarity and color of the wines. Deep mahogany and gold color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlgfc1XEzFbFSZ2S5vcX53Gv1L5niZJzb766nFT0xzwijunKNrxfYPhMShtp10PmQ25_OAf7z_veEsn4tO6_TYT7KaD4gcf3i33usrWMXOh0-Cn_fcUkc95Qq7Fu4ciEeru4Sm9C1lsjktYZZsr9KvPpmUHkScdPHFpE7PxABZHZOlHv20LLqTXbuS5CR6eOgAQNu-RfMgW4nPDZe7RzFNOM-GKMmAt7UPmwHF6yDZ5FjLpVzaPOtESq5a21wDR9dKY1QgDjwB9cw')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-10 text-white flex flex-col md:flex-row md:items-end md:justify-between w-full">
+<div>
+<h4 class="font-headline-sm text-headline-sm mb-2">Wine Tasting Events</h4>
+<p class="text-white/80 max-w-xl">A curated journey through the finest vineyards of the Valencia region and beyond, guided by our expert sommeliers.</p>
+</div>
+<a class="mt-4 md:mt-0 bg-white/10 backdrop-blur-sm border border-white/20 px-8 py-3 font-label-md text-label-md uppercase tracking-wider hover:bg-white hover:text-charcoal transition-all" href="#">View Calendar</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. About Us Preview -->
+<section class="py-24 px-6 md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="reveal-on-scroll order-2 md:order-1">
+<div class="w-full aspect-[4/5] relative">
+<div class="absolute inset-0 -m-4 border-2 border-primary/10 translate-x-8 translate-y-8"></div>
+<img class="w-full h-full object-cover relative z-10 grayscale hover:grayscale-0 transition-all duration-1000" data-alt="A portrait of an elderly Valencian chef with weathered hands, working with fresh dough in a sunlit kitchen. His expression is one of calm expertise. The image is captured in a high-contrast, editorial style that emphasizes texture and legacy. The lighting is natural and warm, evoking a sense of deep history and artisanal passion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVneyjXjl6j9UYGHmYbcEUoUpuIB0VoeIMTre0pE2R8e_3aO05NoSLRTjiQ64f5G0vDskjpVRjDj7iJhbhz4gX3OcJWjiQdIRGG98gQx-cu-S495i0b2bYd1pFH0SEK68scJLLE0RIHBU45f60fLvTYWv2lvpA1G7Bm6iYtJDcDmK4fJwAl2BHyiiKhz52FyFJdFdIWHBdqFzKICkiA_EFD7mP41CeOF0OupBC0LMhoc7CCLKQw2sxgV2smMm_ffBOvOIqSKUOiAk"/>
+</div>
+</div>
+<div class="reveal-on-scroll order-1 md:order-2">
+<span class="text-primary font-label-md text-label-md uppercase tracking-widest mb-4 block">Our Heritage</span>
+<h2 class="font-display-lg text-headline-md text-on-surface mb-8">From the Shores of Valencia to Your Table</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 leading-relaxed">
+                        Founded by the Alcaraz family, Heritage Kitchen began as a modest seaside tavern where the daily catch dictated the menu. Today, we carry that same spirit into the heart of the city, blending centuries-old traditions with a refined modern palate.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed">
+                        Every ingredient is selected for its story—the olive oil from ancient groves, the salt from local flats, and the produce from family-run farms that have worked the Valencian soil for generations.
+                    </p>
+<button class="border-b-2 border-primary text-primary pb-1 font-label-md text-label-md uppercase tracking-widest hover:text-tertiary transition-colors">
+                        Learn Our Story
+                    </button>
+</div>
+</div>
+</section>
+<!-- 5. Pricing Preview (Menu Tiers) -->
+<section class="py-24 bg-surface-container-highest">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-headline-md text-primary mb-4">Curated Experiences</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Select from our signature tasting menus, designed to showcase the full breadth of our seasonal artistry.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Tier 1 -->
+<div class="bg-surface p-10 border border-outline-variant/30 flex flex-col items-center text-center hover:shadow-lg transition-shadow">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-widest mb-4">Tier I</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Degustation</h3>
+<p class="text-primary font-bold text-2xl mb-8">€75 <span class="text-sm font-normal text-on-surface-variant">/ Guest</span></p>
+<ul class="space-y-4 mb-10 text-on-surface-variant flex-grow">
+<li>5 Seasonal Courses</li>
+<li>Local Olive Oil Tasting</li>
+<li>Daily Fresh Catch</li>
+<li>Artisan Bread Selection</li>
+</ul>
+<button class="w-full border border-primary text-primary py-3 font-label-md text-label-md uppercase tracking-widest hover:bg-primary hover:text-white transition-all">Book Now</button>
+</div>
+<!-- Tier 2 -->
+<div class="bg-surface p-10 border-2 border-primary flex flex-col items-center text-center shadow-xl relative scale-105 z-10">
+<div class="absolute -top-4 bg-primary text-white px-4 py-1 font-label-md text-[10px] uppercase tracking-widest">Most Popular</div>
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-widest mb-4">Tier II</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Signature</h3>
+<p class="text-primary font-bold text-2xl mb-8">€110 <span class="text-sm font-normal text-on-surface-variant">/ Guest</span></p>
+<ul class="space-y-4 mb-10 text-on-surface-variant flex-grow">
+<li>8 Course Journey</li>
+<li>Sommelier Wine Pairing</li>
+<li>Chef’s Table Introduction</li>
+<li>Signature Heritage Dessert</li>
+<li>Handcrafted Petits Fours</li>
+</ul>
+<button class="w-full bg-primary text-white py-3 font-label-md text-label-md uppercase tracking-widest hover:brightness-110 transition-all">Book Now</button>
+</div>
+<!-- Tier 3 -->
+<div class="bg-surface p-10 border border-outline-variant/30 flex flex-col items-center text-center hover:shadow-lg transition-shadow">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-widest mb-4">Tier III</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Grand Feast</h3>
+<p class="text-primary font-bold text-2xl mb-8">€160 <span class="text-sm font-normal text-on-surface-variant">/ Guest</span></p>
+<ul class="space-y-4 mb-10 text-on-surface-variant flex-grow">
+<li>12 Course Masterclass</li>
+<li>Premium Reserve Pairings</li>
+<li>Kitchen Tour with Chef</li>
+<li>Bespoke Menu Keepsake</li>
+<li>Arrival Champagne</li>
+</ul>
+<button class="w-full border border-primary text-primary py-3 font-label-md text-label-md uppercase tracking-widest hover:bg-primary hover:text-white transition-all">Book Now</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Contact Preview -->
+<section class="relative min-h-[500px] flex items-center py-20 overflow-hidden">
+<!-- Map Background -->
+<div class="absolute inset-0 z-0 opacity-20" data-location="Valencia, Spain" style="">
+<img class="w-full h-full object-cover" data-alt="A stylized minimalist map of Valencia city center, focusing on the historic Ciutat Vella district. The map uses a monochrome palette with soft cream and charcoal lines, highlighting key landmarks with subtle gold dots. The style is clean and sophisticated, serving as a background element rather than a primary focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmONqE5Y3crmIt5wrFEdob0BSJNVUaRw0rQwH7IAZaeNp9yuATnf97zWkueLruXTDlV8EaWH1weDnZ8ZGmQOfn3-6-gCGBRY9H9liJIUOu6VNmm5PcpOkpkga1V0Ffs6ibhXtd_RlBStOfflZA6RsBbbR7nIJwfkMk_xUIHCoPREs3Gk16pZlk04aRDUUGa0PhUAb_nyqIgFhVJ6pVI11iOAVFjXsJ4Zj7K8YoN2ZYUG7dnWLUXLYluL9nQVJiLYez9NqXj_pLwnQ"/>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin-desktop w-full">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="bg-surface p-12 shadow-2xl border border-outline-variant/20">
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Find Us</h2>
+<div class="space-y-8">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<div>
+<p class="font-bold text-on-surface mb-1">Address</p>
+<p class="text-on-surface-variant">Calle de la Paz, 42<br/>46003 Valencia, Spain</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<div>
+<p class="font-bold text-on-surface mb-1">Hours</p>
+<p class="text-on-surface-variant">Tues - Sat: 13:00 - 16:00, 19:30 - 23:30<br/>Sunday: 13:00 - 17:00<br/>Monday: Closed</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">call</span>
+<div>
+<p class="font-bold text-on-surface mb-1">Contact</p>
+<p class="text-on-surface-variant">+34 XXX XXX XXX<br/>reservations@example.com</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Final CTA -->
+<section class="bg-primary text-white py-24 text-center px-6">
+<div class="max-w-3xl mx-auto reveal-on-scroll">
+<h2 class="font-display-lg text-headline-md md:text-display-lg mb-6">Join Us Tonight</h2>
+<p class="font-body-lg text-body-lg mb-10 opacity-90">Tables are filling fast for our seasonal special. Secure your Mediterranean experience today.</p>
+<button class="bg-accent-gold text-charcoal px-12 py-5 font-label-md text-label-md uppercase tracking-widest hover:scale-105 transition-all shadow-xl">
+                    Reserve a Table
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-low border-t border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-6 md:px-margin-desktop py-20 max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-display-lg text-headline-md text-primary dark:text-primary-fixed-dim mb-6">Heritage Kitchen</div>
+<p class="text-on-surface-variant font-body-md text-body-md">Celebrating the timeless spirit of Mediterranean culinary art in Valencia.</p>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md uppercase tracking-widest text-primary mb-6">Explore</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Our Menu</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Our Story</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Reservations</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Events</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md uppercase tracking-widest text-primary mb-6">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md uppercase tracking-widest text-primary mb-6">Newsletter</h4>
+<p class="text-on-surface-variant text-sm mb-4">Join our culinary circle for exclusive seasonal news.</p>
+<div class="flex">
+<input class="bg-surface border border-outline-variant/30 px-4 py-2 w-full focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="Email" type="email"/>
+<button class="bg-primary text-white px-4 hover:brightness-110 transition-all"><span class="material-symbols-outlined">send</span></button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop py-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-on-surface-variant font-body-md text-sm">© 2024 Heritage Kitchen Valencia. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><i class="fab fa-instagram"></i> Instagram</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><i class="fab fa-facebook"></i> Facebook</a>
+</div>
+</div>
+</footer>
+<script>
+        // Reveal on scroll logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Smooth interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>
